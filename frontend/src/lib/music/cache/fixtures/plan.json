@@ -1,0 +1,635 @@
+{
+ "cases": [
+  {
+   "name": "a deleted song goes, a replaced earned song comes again, the streamed area keeps its newest",
+   "options": {
+    "streamed": 2,
+    "keep": 1.5
+   },
+   "cap": 100,
+   "inventory": {
+    "night": "2026-11-27",
+    "full": true,
+    "songs": [
+     {
+      "id": "x",
+      "version": "x.mp3:v1",
+      "bytes": 10,
+      "area": "earned",
+      "played": 0
+     },
+     {
+      "id": "g",
+      "version": "g.mp3:v1",
+      "bytes": 5,
+      "area": "streamed",
+      "played": 9
+     },
+     {
+      "id": "s1",
+      "version": "s1.mp3:v1",
+      "bytes": 5,
+      "area": "streamed",
+      "played": 3
+     },
+     {
+      "id": "s2",
+      "version": "s2.mp3:v1",
+      "bytes": 5,
+      "area": "streamed",
+      "played": 2
+     },
+     {
+      "id": "s3",
+      "version": "s3.mp3:v1",
+      "bytes": 5,
+      "area": "streamed",
+      "played": 1
+     }
+    ]
+   },
+   "manifest": {
+    "today": "2026-11-28",
+    "night": "2026-11-27",
+    "songs": [
+     {
+      "id": "x",
+      "version": "x.mp3:v2",
+      "bytes": 12,
+      "score": 0.0,
+      "night": null,
+      "eligible": false,
+      "night_eligible": false,
+      "promoted": false,
+      "listens": 0,
+      "repeats": 0,
+      "today": 0
+     },
+     {
+      "id": "s1",
+      "version": "s1.mp3:v1",
+      "bytes": 5,
+      "score": 0.0,
+      "night": null,
+      "eligible": false,
+      "night_eligible": false,
+      "promoted": false,
+      "listens": 0,
+      "repeats": 0,
+      "today": 0
+     },
+     {
+      "id": "s2",
+      "version": "s2.mp3:v1",
+      "bytes": 5,
+      "score": 0.0,
+      "night": null,
+      "eligible": false,
+      "night_eligible": false,
+      "promoted": false,
+      "listens": 0,
+      "repeats": 0,
+      "today": 0
+     },
+     {
+      "id": "s3",
+      "version": "s3.mp3:v1",
+      "bytes": 5,
+      "score": 0.0,
+      "night": null,
+      "eligible": false,
+      "night_eligible": false,
+      "promoted": false,
+      "listens": 0,
+      "repeats": 0,
+      "today": 0
+     }
+    ]
+   },
+   "expect": {
+    "remove": [
+     {
+      "id": "g",
+      "why": "gone"
+     },
+     {
+      "id": "x",
+      "why": "replaced"
+     },
+     {
+      "id": "s3",
+      "why": "old"
+     }
+    ],
+    "promote": [],
+    "download": [
+     {
+      "id": "x",
+      "version": "x.mp3:v2",
+      "bytes": 12
+     }
+    ],
+    "night": "2026-11-27",
+    "full": true
+   }
+  },
+  {
+   "name": "played more than five times today: kept at once, its room from the streamed area",
+   "cap": 30,
+   "inventory": {
+    "night": "2026-11-27",
+    "full": true,
+    "songs": [
+     {
+      "id": "e1",
+      "version": "e1.mp3:v1",
+      "bytes": 10,
+      "area": "earned",
+      "played": 0
+     },
+     {
+      "id": "s1",
+      "version": "s1.mp3:v1",
+      "bytes": 8,
+      "area": "streamed",
+      "played": 3
+     },
+     {
+      "id": "s2",
+      "version": "s2.mp3:v1",
+      "bytes": 8,
+      "area": "streamed",
+      "played": 2
+     }
+    ]
+   },
+   "manifest": {
+    "today": "2026-11-28",
+    "night": "2026-11-27",
+    "songs": [
+     {
+      "id": "e1",
+      "version": "e1.mp3:v1",
+      "bytes": 10,
+      "score": 5,
+      "night": 5,
+      "eligible": true,
+      "night_eligible": true,
+      "promoted": false,
+      "listens": 0,
+      "repeats": 0,
+      "today": 0
+     },
+     {
+      "id": "s1",
+      "version": "s1.mp3:v1",
+      "bytes": 8,
+      "score": 4,
+      "night": null,
+      "eligible": true,
+      "night_eligible": false,
+      "promoted": true,
+      "listens": 0,
+      "repeats": 0,
+      "today": 6
+     },
+     {
+      "id": "s2",
+      "version": "s2.mp3:v1",
+      "bytes": 8,
+      "score": 1,
+      "night": null,
+      "eligible": false,
+      "night_eligible": false,
+      "promoted": false,
+      "listens": 0,
+      "repeats": 0,
+      "today": 0
+     },
+     {
+      "id": "p",
+      "version": "p.mp3:v1",
+      "bytes": 10,
+      "score": 3,
+      "night": null,
+      "eligible": true,
+      "night_eligible": false,
+      "promoted": true,
+      "listens": 0,
+      "repeats": 0,
+      "today": 6
+     }
+    ]
+   },
+   "expect": {
+    "remove": [
+     {
+      "id": "s2",
+      "why": "room"
+     }
+    ],
+    "promote": [
+     "s1"
+    ],
+    "download": [
+     {
+      "id": "p",
+      "version": "p.mp3:v1",
+      "bytes": 10
+     }
+    ],
+    "night": "2026-11-27",
+    "full": true
+   }
+  },
+  {
+   "name": "the first fill takes the highest scores until the area is full",
+   "cap": 25,
+   "inventory": {
+    "night": null,
+    "full": false,
+    "songs": [
+     {
+      "id": "s1",
+      "version": "s1.mp3:v1",
+      "bytes": 5,
+      "area": "streamed",
+      "played": 1
+     }
+    ]
+   },
+   "manifest": {
+    "today": "2026-11-28",
+    "night": "2026-11-27",
+    "songs": [
+     {
+      "id": "a",
+      "version": "a.mp3:v1",
+      "bytes": 10,
+      "score": 9,
+      "night": null,
+      "eligible": true,
+      "night_eligible": false,
+      "promoted": false,
+      "listens": 0,
+      "repeats": 0,
+      "today": 0
+     },
+     {
+      "id": "b",
+      "version": "b.mp3:v1",
+      "bytes": 10,
+      "score": 8,
+      "night": null,
+      "eligible": true,
+      "night_eligible": false,
+      "promoted": false,
+      "listens": 0,
+      "repeats": 0,
+      "today": 0
+     },
+     {
+      "id": "c",
+      "version": "c.mp3:v1",
+      "bytes": 10,
+      "score": 7,
+      "night": null,
+      "eligible": true,
+      "night_eligible": false,
+      "promoted": false,
+      "listens": 0,
+      "repeats": 0,
+      "today": 0
+     },
+     {
+      "id": "d",
+      "version": "d.mp3:v1",
+      "bytes": 3,
+      "score": 6,
+      "night": null,
+      "eligible": true,
+      "night_eligible": false,
+      "promoted": false,
+      "listens": 0,
+      "repeats": 0,
+      "today": 0
+     },
+     {
+      "id": "s1",
+      "version": "s1.mp3:v1",
+      "bytes": 5,
+      "score": 5,
+      "night": null,
+      "eligible": true,
+      "night_eligible": false,
+      "promoted": false,
+      "listens": 0,
+      "repeats": 0,
+      "today": 0
+     },
+     {
+      "id": "e",
+      "version": "e.mp3:v1",
+      "bytes": 4,
+      "score": 10,
+      "night": null,
+      "eligible": false,
+      "night_eligible": false,
+      "promoted": false,
+      "listens": 0,
+      "repeats": 0,
+      "today": 0
+     }
+    ]
+   },
+   "expect": {
+    "remove": [],
+    "promote": [
+     "s1"
+    ],
+    "download": [
+     {
+      "id": "a",
+      "version": "a.mp3:v1",
+      "bytes": 10
+     },
+     {
+      "id": "b",
+      "version": "b.mp3:v1",
+      "bytes": 10
+     }
+    ],
+    "night": "2026-11-27",
+    "full": true
+   }
+  },
+  {
+   "name": "after the first fill, nothing moves until a new night",
+   "cap": 20,
+   "inventory": {
+    "night": "2026-11-27",
+    "full": true,
+    "songs": [
+     {
+      "id": "e1",
+      "version": "e1.mp3:v1",
+      "bytes": 10,
+      "area": "earned",
+      "played": 0
+     }
+    ]
+   },
+   "manifest": {
+    "today": "2026-11-28",
+    "night": "2026-11-27",
+    "songs": [
+     {
+      "id": "e1",
+      "version": "e1.mp3:v1",
+      "bytes": 10,
+      "score": 1,
+      "night": 1,
+      "eligible": true,
+      "night_eligible": true,
+      "promoted": false,
+      "listens": 0,
+      "repeats": 0,
+      "today": 0
+     },
+     {
+      "id": "n1",
+      "version": "n1.mp3:v1",
+      "bytes": 10,
+      "score": 9,
+      "night": 9,
+      "eligible": true,
+      "night_eligible": true,
+      "promoted": false,
+      "listens": 0,
+      "repeats": 0,
+      "today": 0
+     }
+    ]
+   },
+   "expect": {
+    "remove": [],
+    "promote": [],
+    "download": [],
+    "night": "2026-11-27",
+    "full": true
+   }
+  },
+  {
+   "name": "a new night: a held song gives way only to one scoring 1.5 times as much",
+   "cap": 30,
+   "inventory": {
+    "night": "2026-11-26",
+    "full": true,
+    "songs": [
+     {
+      "id": "e1",
+      "version": "e1.mp3:v1",
+      "bytes": 10,
+      "area": "earned",
+      "played": 0
+     },
+     {
+      "id": "e2",
+      "version": "e2.mp3:v1",
+      "bytes": 10,
+      "area": "earned",
+      "played": 0
+     },
+     {
+      "id": "e3",
+      "version": "e3.mp3:v1",
+      "bytes": 10,
+      "area": "earned",
+      "played": 0
+     }
+    ]
+   },
+   "manifest": {
+    "today": "2026-11-28",
+    "night": "2026-11-27",
+    "songs": [
+     {
+      "id": "e1",
+      "version": "e1.mp3:v1",
+      "bytes": 10,
+      "score": 0.0,
+      "night": 4,
+      "eligible": false,
+      "night_eligible": true,
+      "promoted": false,
+      "listens": 0,
+      "repeats": 0,
+      "today": 0
+     },
+     {
+      "id": "e2",
+      "version": "e2.mp3:v1",
+      "bytes": 10,
+      "score": 0.0,
+      "night": 2,
+      "eligible": false,
+      "night_eligible": true,
+      "promoted": false,
+      "listens": 0,
+      "repeats": 0,
+      "today": 0
+     },
+     {
+      "id": "e3",
+      "version": "e3.mp3:v1",
+      "bytes": 10,
+      "score": 0.0,
+      "night": 1,
+      "eligible": false,
+      "night_eligible": true,
+      "promoted": false,
+      "listens": 0,
+      "repeats": 0,
+      "today": 0
+     },
+     {
+      "id": "n1",
+      "version": "n1.mp3:v1",
+      "bytes": 10,
+      "score": 0.0,
+      "night": 5,
+      "eligible": false,
+      "night_eligible": true,
+      "promoted": false,
+      "listens": 0,
+      "repeats": 0,
+      "today": 0
+     },
+     {
+      "id": "n2",
+      "version": "n2.mp3:v1",
+      "bytes": 10,
+      "score": 0.0,
+      "night": 1.2,
+      "eligible": false,
+      "night_eligible": true,
+      "promoted": false,
+      "listens": 0,
+      "repeats": 0,
+      "today": 0
+     }
+    ]
+   },
+   "expect": {
+    "remove": [
+     {
+      "id": "e3",
+      "why": "outranked"
+     }
+    ],
+    "promote": [],
+    "download": [
+     {
+      "id": "n1",
+      "version": "n1.mp3:v1",
+      "bytes": 10
+     }
+    ],
+    "night": "2026-11-27",
+    "full": true
+   }
+  },
+  {
+   "name": "a lowered cap: the streamed area first, then the lowest earned",
+   "cap": 15,
+   "inventory": {
+    "night": "2026-11-27",
+    "full": true,
+    "songs": [
+     {
+      "id": "e1",
+      "version": "e1.mp3:v1",
+      "bytes": 10,
+      "area": "earned",
+      "played": 0
+     },
+     {
+      "id": "e2",
+      "version": "e2.mp3:v1",
+      "bytes": 10,
+      "area": "earned",
+      "played": 0
+     },
+     {
+      "id": "s1",
+      "version": "s1.mp3:v1",
+      "bytes": 5,
+      "area": "streamed",
+      "played": 1
+     }
+    ]
+   },
+   "manifest": {
+    "today": "2026-11-28",
+    "night": "2026-11-27",
+    "songs": [
+     {
+      "id": "e1",
+      "version": "e1.mp3:v1",
+      "bytes": 10,
+      "score": 0.0,
+      "night": 4,
+      "eligible": false,
+      "night_eligible": true,
+      "promoted": false,
+      "listens": 0,
+      "repeats": 0,
+      "today": 0
+     },
+     {
+      "id": "e2",
+      "version": "e2.mp3:v1",
+      "bytes": 10,
+      "score": 0.0,
+      "night": 2,
+      "eligible": false,
+      "night_eligible": true,
+      "promoted": false,
+      "listens": 0,
+      "repeats": 0,
+      "today": 0
+     },
+     {
+      "id": "s1",
+      "version": "s1.mp3:v1",
+      "bytes": 5,
+      "score": 0.0,
+      "night": null,
+      "eligible": false,
+      "night_eligible": false,
+      "promoted": false,
+      "listens": 0,
+      "repeats": 0,
+      "today": 0
+     }
+    ]
+   },
+   "expect": {
+    "remove": [
+     {
+      "id": "s1",
+      "why": "room"
+     },
+     {
+      "id": "e2",
+      "why": "room"
+     }
+    ],
+    "promote": [],
+    "download": [],
+    "night": "2026-11-27",
+    "full": true
+   }
+  }
+ ]
+}
