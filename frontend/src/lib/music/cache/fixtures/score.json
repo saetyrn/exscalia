@@ -1,0 +1,269 @@
+{
+ "params": {
+  "listen_seconds": 30,
+  "listen_points": 1,
+  "repeat_points": 1.5,
+  "day_cap": 3,
+  "half_life_days": 60,
+  "liked_boost": 1.25,
+  "earn_listens": 5,
+  "earn_repeats": 3,
+  "promote_today": 5
+ },
+ "cases": [
+  {
+   "name": "a skip earns nothing and a day counts at most 3",
+   "today": "2026-11-28",
+   "liked": [],
+   "rows": [
+    {
+     "song": "a",
+     "day": "2026-11-28",
+     "seconds": 10,
+     "repeat": false
+    },
+    {
+     "song": "a",
+     "day": "2026-11-28",
+     "seconds": 40,
+     "repeat": false
+    },
+    {
+     "song": "a",
+     "day": "2026-11-28",
+     "seconds": 40,
+     "repeat": false
+    },
+    {
+     "song": "a",
+     "day": "2026-11-28",
+     "seconds": 40,
+     "repeat": false
+    },
+    {
+     "song": "a",
+     "day": "2026-11-28",
+     "seconds": 40,
+     "repeat": false
+    }
+   ],
+   "expect": {
+    "a": {
+     "listens": 4,
+     "repeats": 0,
+     "today": 4,
+     "score": 3.0,
+     "promoted": false,
+     "eligible": false
+    }
+   }
+  },
+  {
+   "name": "a repeat is worth 1.5 and has its own threshold",
+   "today": "2026-11-28",
+   "liked": [],
+   "rows": [
+    {
+     "song": "b",
+     "day": "2026-11-26",
+     "seconds": 40,
+     "repeat": true
+    },
+    {
+     "song": "b",
+     "day": "2026-11-26",
+     "seconds": 40,
+     "repeat": true
+    },
+    {
+     "song": "b",
+     "day": "2026-11-26",
+     "seconds": 40,
+     "repeat": true
+    },
+    {
+     "song": "b",
+     "day": "2026-11-26",
+     "seconds": 40,
+     "repeat": true
+    }
+   ],
+   "expect": {
+    "b": {
+     "listens": 4,
+     "repeats": 4,
+     "today": 0,
+     "score": 2.9315,
+     "promoted": false,
+     "eligible": true
+    }
+   }
+  },
+  {
+   "name": "a listen loses half its weight every 60 days",
+   "today": "2026-11-28",
+   "liked": [],
+   "rows": [
+    {
+     "song": "c",
+     "day": "2026-09-29",
+     "seconds": 40,
+     "repeat": false
+    },
+    {
+     "song": "c",
+     "day": "2026-07-31",
+     "seconds": 40,
+     "repeat": false
+    }
+   ],
+   "expect": {
+    "c": {
+     "listens": 2,
+     "repeats": 0,
+     "today": 0,
+     "score": 0.75,
+     "promoted": false,
+     "eligible": false
+    }
+   }
+  },
+  {
+   "name": "a liked song scores a quarter more",
+   "today": "2026-11-28",
+   "liked": [
+    "d"
+   ],
+   "rows": [
+    {
+     "song": "d",
+     "day": "2026-11-28",
+     "seconds": 40,
+     "repeat": false
+    },
+    {
+     "song": "d",
+     "day": "2026-11-28",
+     "seconds": 40,
+     "repeat": false
+    }
+   ],
+   "expect": {
+    "d": {
+     "listens": 2,
+     "repeats": 0,
+     "today": 2,
+     "score": 2.5,
+     "promoted": false,
+     "eligible": false
+    }
+   }
+  },
+  {
+   "name": "more than five plays today: promoted",
+   "today": "2026-11-28",
+   "liked": [],
+   "rows": [
+    {
+     "song": "e",
+     "day": "2026-11-28",
+     "seconds": 40,
+     "repeat": false
+    },
+    {
+     "song": "e",
+     "day": "2026-11-28",
+     "seconds": 40,
+     "repeat": false
+    },
+    {
+     "song": "e",
+     "day": "2026-11-28",
+     "seconds": 40,
+     "repeat": false
+    },
+    {
+     "song": "e",
+     "day": "2026-11-28",
+     "seconds": 40,
+     "repeat": false
+    },
+    {
+     "song": "e",
+     "day": "2026-11-28",
+     "seconds": 40,
+     "repeat": false
+    },
+    {
+     "song": "e",
+     "day": "2026-11-28",
+     "seconds": 40,
+     "repeat": false
+    }
+   ],
+   "expect": {
+    "e": {
+     "listens": 6,
+     "repeats": 0,
+     "today": 6,
+     "score": 3.0,
+     "promoted": true,
+     "eligible": true
+    }
+   }
+  },
+  {
+   "name": "more than five listens in all: a place earned",
+   "today": "2026-11-28",
+   "liked": [],
+   "rows": [
+    {
+     "song": "f",
+     "day": "2026-11-28",
+     "seconds": 40,
+     "repeat": false
+    },
+    {
+     "song": "f",
+     "day": "2026-11-27",
+     "seconds": 40,
+     "repeat": false
+    },
+    {
+     "song": "f",
+     "day": "2026-11-26",
+     "seconds": 40,
+     "repeat": false
+    },
+    {
+     "song": "f",
+     "day": "2026-11-25",
+     "seconds": 40,
+     "repeat": false
+    },
+    {
+     "song": "f",
+     "day": "2026-11-24",
+     "seconds": 40,
+     "repeat": false
+    },
+    {
+     "song": "f",
+     "day": "2026-11-23",
+     "seconds": 40,
+     "repeat": false
+    }
+   ],
+   "expect": {
+    "f": {
+     "listens": 6,
+     "repeats": 0,
+     "today": 1,
+     "score": 5.8303,
+     "promoted": false,
+     "eligible": true
+    }
+   }
+  }
+ ]
+}
