@@ -13,7 +13,7 @@ COPY frontend .
 RUN npm run build
 
 # --- runtime ----------------------------------------------------------------
-FROM python:3.12.14-slim
+FROM python:3.15.2-slim
 RUN apt-get update \
     # ffmpeg: Music's MP3 and FLAC copies (backend/app/music_convert.py).
     && apt-get install -y --no-install-recommends git ffmpeg \
